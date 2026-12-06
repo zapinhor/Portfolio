@@ -89,7 +89,23 @@ const translations: Record<string, string> = {
   "Produto individual, desenvolvido com assistência de IA (Claude Code): estratégia, arquitetura, experiência, interface, autenticação, banco de dados, regras de acesso, assinaturas, testes e publicação.": "Independent product, developed with AI assistance (Claude Code): strategy, architecture, experience, interface, authentication, database, access rules, subscriptions, testing and deployment.",
   "matérias": "subjects",
   "questões": "questions",
-  "progresso sincronizado": "synced progress"
+  "progresso sincronizado": "synced progress",
+  "Em destaque": "Featured",
+  "Projetos em destaque": "Featured projects",
+  "02 / Projeto em destaque": "02 / Featured project",
+  "Jogo web autoral · JavaScript": "Original web game · JavaScript",
+  "Pokégotchi é um jogo web de mascote virtual com elementos de RPG e coleção, criado a partir do Pokémon Tamagotchi que desenvolvi em C#. O jogador cuida do seu parceiro, batalha contra os líderes de Kanto, captura visitantes no quintal e acompanha o clima real da sua região.": "Pokégotchi is a virtual pet web game with RPG and collection elements, built from the Pokémon Tamagotchi I first made in C#. Players care for their partner, battle the Kanto gym leaders, catch visitors in the yard and follow the real weather in their region.",
+  "Todos os sistemas foram criados por mim: necessidades que continuam com o jogo fechado, níveis e evoluções, economia com loja e missões, combate por tipos, dungeon infinita, breeding e eventos. O jogo tem login, save sincronizado na nuvem e já passou por dezenas de atualizações.": "I designed and built every system: needs that keep running while the game is closed, levels and evolutions, an economy with a shop and missions, type-based combat, an endless dungeon, breeding and events. It has accounts, cloud-synced saves and has gone through dozens of updates.",
+  "Pokégotchi em números": "Pokégotchi in numbers",
+  "espécies para capturar": "species to catch",
+  "versões publicadas": "released versions",
+  "líderes de ginásio": "gym leaders",
+  "Projeto de fã, sem fins comerciais, disponível em pokegotchi.com.br.": "Non-commercial fan project, available at pokegotchi.com.br.",
+  "Lançado na Steam": "Released on Steam",
+  "downloads da demo": "demo downloads",
+  "cópias vendidas": "copies sold",
+  "wishlists": "wishlists",
+  "Don't Be Scared em números": "Don't Be Scared in numbers"
 };
 
 export default function LanguageToggle() {

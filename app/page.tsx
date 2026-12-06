@@ -43,6 +43,8 @@ const smaugProjects = [
     duration: "Cerca de 5 meses",
     metrics: "1.743 downloads da demo · 76 downloads da versão paga · 260 wishlists",
     callout: "Conclua seu trabalho, faça minigames e permaneça vivo.",
+    featured: true,
+    stats: [[1743, "downloads da demo"], [76, "cópias vendidas"], [260, "wishlists"]] as [number, string][],
     images: [asset("/games/dont-be-scared/1.png"), asset("/games/dont-be-scared/2.png"), asset("/games/dont-be-scared/3.png"), asset("/games/dont-be-scared/4.png"), asset("/games/dont-be-scared/5.png")],
   },
   {
@@ -81,6 +83,7 @@ export default function Home() {
   return (
     <main>
       <ScrollReveal />
+      <div className="scroll-progress" aria-hidden="true" />
       <header className="header">
         <a className="name brand-name" href="#inicio" aria-label="Danilo Petraglia — início"><img src={asset("/brand/logo-horizontal-dark.svg")} alt="Danilo Petraglia" /></a>
         <nav aria-label="Navegação principal">
@@ -99,9 +102,12 @@ export default function Home() {
       <section className="hero" id="inicio">
         <div className="hero-meta"><span>Full Stack Web Developer</span><span>Game Developer</span><span>Osasco · SP</span></div>
         <div className="hero-brand-mark" aria-hidden="true"><img src={asset("/brand/symbol-pink.svg")} alt="" /></div>
-        <h1>Desenvolvedor web<br /><span>full stack</span> e de jogos</h1>
+        <h1><span className="line"><span className="line-inner">Desenvolvedor web</span></span><span className="line"><span className="line-inner"><span>full stack</span> e de jogos</span></span></h1>
         <div className="hero-bottom">
-          <p>Desenvolvo aplicações web, sites e jogos, da interface ao banco de dados e à publicação.</p>
+          <div className="hero-copy">
+            <p>Desenvolvo aplicações web, sites e jogos, da interface ao banco de dados e à publicação.</p>
+            <div className="hero-featured" aria-label="Projetos em destaque"><small>Em destaque</small><a href="#pokegotchi">Pokégotchi</a><a href="#dont-be-scared">Don&apos;t Be Scared</a></div>
+          </div>
           <a className="circle-link" href="#web" aria-label="Conhecer meus projetos">↓</a>
         </div>
       </section>
@@ -147,25 +153,26 @@ export default function Home() {
 
       <section className="featured-project" id="pokegotchi" data-reveal>
         <div className="featured-heading">
-          <p className="label">02 / Projeto autoral</p>
+          <p className="label">02 / Projeto em destaque</p>
           <div>
-            <span className="featured-kicker">Aplicação web · JavaScript</span>
+            <span className="featured-kicker">Jogo web autoral · JavaScript</span>
             <h2>Pokégotchi</h2>
           </div>
         </div>
         <div className="featured-grid">
-          <figure className="featured-visual" data-reveal="left">
+          <figure className="featured-visual" data-reveal="mask">
             <img src={asset("/pokegotchi.png")} alt="Tela inicial do Pokégotchi com Pikachu e opções para iniciar ou continuar uma jornada" loading="lazy" decoding="async" />
             <figcaption>Interface atual da aplicação web</figcaption>
           </figure>
           <div className="featured-copy" data-reveal="right">
-            <p>Pokégotchi é uma aplicação web inspirada em mascotes virtuais, criada a partir do conceito desenvolvido inicialmente no Pokémon Tamagotchi em C#. O projeto transforma a experiência de terminal em uma interface acessível pelo navegador.</p>
-            <p>Iniciado em agosto de 2026 e em desenvolvimento constante, reúne lógica de estado, interações com o mascote, consumo de APIs e recursos de geolocalização. Novas mecânicas e melhorias são incorporadas continuamente.</p>
-            <div className="featured-tags" aria-label="Tecnologias e recursos"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>APIs</span><span>Geolocalização</span></div>
+            <p>Pokégotchi é um jogo web de mascote virtual com elementos de RPG e coleção, criado a partir do Pokémon Tamagotchi que desenvolvi em C#. O jogador cuida do seu parceiro, batalha contra os líderes de Kanto, captura visitantes no quintal e acompanha o clima real da sua região.</p>
+            <p>Todos os sistemas foram criados por mim: necessidades que continuam com o jogo fechado, níveis e evoluções, economia com loja e missões, combate por tipos, dungeon infinita, breeding e eventos. O jogo tem login, save sincronizado na nuvem e já passou por dezenas de atualizações.</p>
+            <div className="featured-stats" aria-label="Pokégotchi em números"><span><strong data-count="1025">1.025</strong><small>espécies para capturar</small></span><span><strong data-count="46">46</strong><small>versões publicadas</small></span><span><strong data-count="8">8</strong><small>líderes de ginásio</small></span></div>
+            <div className="featured-tags" aria-label="Tecnologias e recursos"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Supabase</span><span>PokéAPI</span><span>Geolocalização</span></div>
             <div className="featured-facts"><span><small>Início</small><strong>Agosto de 2026</strong></span><span><small>Status</small><strong>Em desenvolvimento constante</strong></span></div>
             <div className="featured-role"><small>Minha atuação</small><p>Projeto individual desenvolvido integralmente por mim, da programação full stack e integrações à construção da interface, identidade visual e publicação.</p></div>
             <a className="download-button" href="https://pokegotchi.com.br" target="_blank" rel="noreferrer">Acessar Pokégotchi <span>Aplicação web</span></a>
-            <small>Projeto disponível em pokegotchi.com.br.</small>
+            <small>Projeto de fã, sem fins comerciais, disponível em pokegotchi.com.br.</small>
           </div>
         </div>
       </section>
@@ -207,7 +214,8 @@ export default function Home() {
 
         <div className="project-list">
           {smaugProjects.map((project) => (
-            <article className="project-entry compact" key={project.title} data-reveal>
+            <article className={`project-entry compact${project.featured ? " is-featured" : ""}`} id={project.featured ? "dont-be-scared" : undefined} key={project.title} data-reveal>
+              {project.featured && <p className="featured-badge"><span>Em destaque</span> Lançado na Steam</p>}
               <div className="compact-project-heading">
                 <div className="semester"><span>{project.semester}</span><small>semestre</small></div>
                 <div className="project-name"><h3>{project.title}</h3><p>{project.kind}</p></div>
@@ -224,8 +232,9 @@ export default function Home() {
               <div className="project-role"><small>Minha atuação</small><p>{gameRole}</p></div>
               <div className="project-facts" aria-label={`Informações de desenvolvimento de ${project.title}`}>
                 <span><small>Desenvolvimento</small><strong>{project.duration}</strong></span>
-                <span><small>Alcance</small><strong>{project.metrics}</strong></span>
+                {!project.stats && <span><small>Alcance</small><strong>{project.metrics}</strong></span>}
               </div>
+              {project.stats && <div className="featured-stats game-stats" aria-label={`${project.title} em números`}>{project.stats.map(([value, label]) => <span key={label}><strong data-count={value}>{value.toLocaleString("pt-BR")}</strong><small>{label}</small></span>)}</div>}
             </article>
           ))}
         </div>
