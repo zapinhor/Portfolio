@@ -443,3 +443,13 @@ footer{height:110px;background:#07080a;border-color:#30363a}
 .many-slides .carousel-dots button{width:22px}
 .many-slides .carousel-dots button span{width:12px}
 @media(max-width:650px){.many-slides .carousel-dots button{width:16px}.many-slides .carousel-dots button span{width:8px}}
+/* Featured projects block right after "Sobre mim" */
+.highlights-section{border-top:1px solid var(--brand-line,#30363a)}
+.highlights-index{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.highlights-index a{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #3a4146;color:#ecece8;font-size:13px;transition:border-color .3s var(--ease-out),background .3s var(--ease-out),transform .3s var(--ease-out)}
+.highlights-index a small{color:var(--accent);font-size:9px;letter-spacing:.12em}
+.highlights-index a:hover{border-color:var(--accent);background:#151b20;transform:translateY(-2px)}
+.smaug.featured-game{padding-top:72px;padding-bottom:96px}
+.smaug-description a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#destaques,#nabulab,#sobre,#web,#smaug,#habilidades{scroll-margin-top:84px}
+@media(max-width:650px){.smaug.featured-game{padding-top:48px;padding-bottom:64px}}

@@ -80,6 +80,34 @@ function Arrow() {
   return <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" /></svg>;
 }
 
+function GameEntry({ project }: { project: (typeof smaugProjects)[number] }) {
+  return (
+
+            <article className={`project-entry compact${project.featured ? " is-featured" : ""}`} id={project.featured ? "dont-be-scared" : undefined} data-reveal>
+              {project.featured && <p className="featured-badge"><span>Em destaque</span> Lançado na Steam</p>}
+              <div className="compact-project-heading">
+                <div className="semester"><span>{project.semester}</span><small>semestre</small></div>
+                <div className="project-name"><h3>{project.title}</h3><p>{project.kind}</p></div>
+                <a href={project.href} target="_blank" rel="noreferrer">Ver no {project.platform} <Arrow /></a>
+              </div>
+              <div className="compact-project-body">
+                <GameCarousel title={project.title} images={project.images} video={project.video} />
+                <div className="compact-project-copy">
+                  {project.callout && <p className="project-callout">“{project.callout}”</p>}
+                  <p>{project.description}</p>
+                </div>
+              </div>
+              <div className="compact-project-stack"><span>Tecnologias usadas</span><strong>{project.stack}</strong></div>
+              <div className="project-role"><small>Minha atuação</small><p>{gameRole}</p></div>
+              <div className="project-facts" aria-label={`Informações de desenvolvimento de ${project.title}`}>
+                <span><small>Desenvolvimento</small><strong>{project.duration}</strong></span>
+                {!project.stats && <span><small>Alcance</small><strong>{project.metrics}</strong></span>}
+              </div>
+              {project.stats && <div className="featured-stats game-stats" aria-label={`${project.title} em números`}>{project.stats.map(([value, label]) => <span key={label}><strong data-count={value}>{value.toLocaleString("pt-BR")}</strong><small>{label}</small></span>)}</div>}
+            </article>
+  );
+}
+
 export default function Home() {
   return (
     <main>
@@ -88,12 +116,11 @@ export default function Home() {
       <header className="header">
         <a className="name brand-name" href="#inicio" aria-label="Danilo Petraglia — início"><img src={asset("/brand/logo-horizontal-dark.svg")} alt="Danilo Petraglia" /></a>
         <nav aria-label="Navegação principal">
-          <a href="#web">Web</a>
-          <a href="#nabulab">NabuLab</a>
-          <a href="#pokegotchi">Pokégotchi</a>
           <a href="#sobre">Sobre mim</a>
-          <a href="#habilidades">Habilidades</a>
+          <a href="#destaques">Destaques</a>
+          <a href="#web">Sites</a>
           <a href="#smaug">Jogos</a>
+          <a href="#habilidades">Habilidades</a>
           <a href="#contato">Contato</a>
         </nav>
         <div className="header-actions"><LanguageToggle /><a className="availability" href="https://wa.me/5511997396671" target="_blank" rel="noreferrer"><span /> Disponível para projetos</a></div>
@@ -107,19 +134,85 @@ export default function Home() {
         <div className="hero-bottom">
           <div className="hero-copy">
             <p>Desenvolvo aplicações web, sites e jogos, da interface ao banco de dados e à publicação.</p>
-            <div className="hero-featured" aria-label="Projetos em destaque"><small>Em destaque</small><a href="#pokegotchi">Pokégotchi</a><a href="#dont-be-scared">Don&apos;t Be Scared</a></div>
+            <div className="hero-featured" aria-label="Projetos em destaque"><small>Em destaque</small><a href="#nabulab">NabuLab</a><a href="#pokegotchi">Pokégotchi</a><a href="#dont-be-scared">Don&apos;t Be Scared</a></div>
           </div>
           <a className="circle-link" href="#web" aria-label="Conhecer meus projetos">↓</a>
         </div>
       </section>
 
+      <section className="intro" id="sobre" data-reveal>
+        <p className="label">01 / Sobre mim</p>
+        <div className="intro-content">
+          <figure className="about-portrait" data-reveal="left"><img src={asset("/brand/danilo-petraglia-brand.png")} alt="Retrato profissional de Danilo Petraglia" /></figure>
+          <div className="about-main" data-reveal="right">
+          <h2>Curiosidade que virou<br />ofício</h2>
+          <div className="intro-copy" data-reveal="right">
+            <p>Sempre tive interesse por tecnologia e curiosidade para entender como as coisas funcionam. Grande parte do que aprendi começou de forma autodidata, por meio de vídeos, pesquisas e, principalmente, da prática. Ao longo dos anos, explorei diferentes áreas de hardware e software, testando ferramentas, resolvendo problemas e transformando a curiosidade em conhecimento técnico.</p>
+            <p>Minha relação com os jogos também começou cedo. Além de jogar, sempre tive interesse em observar como cada experiência era construída: suas mecânicas, ambientação, narrativa, sons e formas de interação. Essa paixão me levou ao desenvolvimento de jogos, área em que atuo há aproximadamente três anos, trabalhando principalmente com programação, sistemas e mecânicas de gameplay.</p>
+            <p>Em desenvolvimento web, meu principal projeto é o NabuLab, plataforma de simulados em produção com Next.js, TypeScript, Supabase e PostgreSQL. Também desenvolvi o site da Lash Laripn e, desde novembro de 2026, sou sócio da Concept Digital, onde trabalho em sites e sistemas para clientes.</p>
+            <p>Hoje, busco uma posição de desenvolvedor full stack ou front-end júnior. Uso IA no desenvolvimento e continuo estudando jogos, área em que me formei na FATEC em 2026.</p>
+          </div>
+          </div>
+        </div>
+        <aside className="experience-note" data-reveal>
+          <span>Experiência profissional</span>
+          <div><strong>Concept Digital</strong><small>nov/2026 — atual</small></div>
+          <p>Sócio e desenvolvedor full stack. Desenvolvi o módulo financeiro do CRM da empresa em Next.js, TypeScript e Supabase e participei dos sites da Metrapack e da Dado Grifes.</p>
+        </aside>
+        <aside className="experience-note" data-reveal>
+          <span>Experiência anterior</span>
+          <div><strong>Teleperformance</strong><small>nov/2024 — ago/2025</small></div>
+          <p>Atuação bilíngue em uma operação de grande volume, com média de aproximadamente 700 tickets por dia e desempenho superior a 90% nos indicadores acompanhados. A experiência fortaleceu minha disciplina, atenção a detalhes e comunicação em português e inglês.</p>
+        </aside>
+      </section>
+
+      <section className="web-section highlights-section" id="destaques">
+        <p className="label">02 / Projetos em destaque</p>
+        <div className="web-content" data-reveal>
+          <h2>Projetos em<br />destaque</h2>
+          <div><p>Os três projetos que melhor mostram o meu trabalho: uma plataforma web em produção, um jogo web autoral cheio de sistemas e um jogo lançado comercialmente na Steam.</p><div className="highlights-index"><a href="#nabulab"><small>01</small>NabuLab</a><a href="#pokegotchi"><small>02</small>Pokégotchi</a><a href="#dont-be-scared"><small>03</small>Don&apos;t Be Scared</a></div></div>
+        </div>
+        <FisioPrototype />
+      </section>
+
+      <section className="featured-project" id="pokegotchi" data-reveal>
+        <div className="featured-heading">
+          <p className="label">Em destaque</p>
+          <div>
+            <span className="featured-kicker">Jogo web autoral · JavaScript</span>
+            <h2>Pokégotchi</h2>
+          </div>
+        </div>
+        <div className="featured-grid">
+          <figure className="featured-visual" data-reveal="mask">
+            <img src={asset("/pokegotchi.png")} alt="Tela inicial do Pokégotchi com Pikachu e opções para iniciar ou continuar uma jornada" loading="lazy" decoding="async" />
+            <figcaption>Interface atual da aplicação web</figcaption>
+          </figure>
+          <div className="featured-copy" data-reveal="right">
+            <p>Pokégotchi é um jogo web de mascote virtual com elementos de RPG e coleção, criado a partir do Pokémon Tamagotchi que desenvolvi em C#. O jogador cuida do seu parceiro, batalha contra os líderes de Kanto, captura visitantes no quintal e acompanha o clima real da sua região.</p>
+            <p>Todos os sistemas foram criados por mim: necessidades que continuam com o jogo fechado, níveis e evoluções, economia com loja e missões, combate por tipos, dungeon infinita, breeding e eventos. O jogo tem login, save sincronizado na nuvem e já passou por dezenas de atualizações.</p>
+            <div className="featured-stats" aria-label="Pokégotchi em números"><span><strong data-count="1025">1.025</strong><small>espécies para capturar</small></span><span><strong data-count="46">46</strong><small>versões publicadas</small></span><span><strong data-count="8">8</strong><small>líderes de ginásio</small></span></div>
+            <div className="featured-tags" aria-label="Tecnologias e recursos"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Supabase</span><span>PokéAPI</span><span>Geolocalização</span></div>
+            <div className="featured-facts"><span><small>Início</small><strong>Agosto de 2026</strong></span><span><small>Status</small><strong>Em desenvolvimento constante</strong></span></div>
+            <div className="featured-role"><small>Minha atuação</small><p>Projeto individual desenvolvido integralmente por mim, da programação full stack e integrações à construção da interface, identidade visual e publicação.</p></div>
+            <a className="download-button" href="https://pokegotchi.com.br" target="_blank" rel="noreferrer">Acessar Pokégotchi <span>Aplicação web</span></a>
+            <small>Projeto de fã, sem fins comerciais, disponível em pokegotchi.com.br.</small>
+          </div>
+        </div>
+      </section>
+
+      <section className="smaug featured-game">
+        <div className="project-list">
+          {smaugProjects.filter((project) => project.featured).map((project) => <GameEntry project={project} key={project.title} />)}
+        </div>
+      </section>
+
       <section className="web-section" id="web" data-reveal>
-        <p className="label">01 / Desenvolvimento web</p>
+        <p className="label">03 / Desenvolvimento web</p>
         <div className="web-content" data-reveal>
           <h2>Da ideia ao site<br />pronto para crescer</h2>
           <div><p>Desenvolvimento full stack de sites e aplicações para a web, da construção das interfaces à integração de recursos e publicação. Cada projeto é pensado para funcionar bem em computadores e celulares, comunicar com clareza e facilitar a evolução do negócio.</p><div className="web-stack"><span>Sites institucionais</span><span>Landing pages</span><span>E-commerce</span><span>Aplicações web</span><span>Integração de APIs</span><span>Front-end e back-end</span></div></div>
         </div>
-        <FisioPrototype />
         <div className="web-services" aria-label="Experiência em desenvolvimento web" data-reveal>
           <span><small>01</small><strong>Sites responsivos</strong><p>Interfaces adaptadas a diferentes telas, com estrutura clara, desempenho e navegação objetiva.</p></span>
           <span><small>02</small><strong>E-commerce</strong><p>Estruturação de lojas virtuais, páginas de produtos e jornadas de compra voltadas à conversão.</p></span>
@@ -152,94 +245,19 @@ export default function Home() {
         </a>
       </section>
 
-      <section className="featured-project" id="pokegotchi" data-reveal>
-        <div className="featured-heading">
-          <p className="label">02 / Projeto em destaque</p>
-          <div>
-            <span className="featured-kicker">Jogo web autoral · JavaScript</span>
-            <h2>Pokégotchi</h2>
-          </div>
-        </div>
-        <div className="featured-grid">
-          <figure className="featured-visual" data-reveal="mask">
-            <img src={asset("/pokegotchi.png")} alt="Tela inicial do Pokégotchi com Pikachu e opções para iniciar ou continuar uma jornada" loading="lazy" decoding="async" />
-            <figcaption>Interface atual da aplicação web</figcaption>
-          </figure>
-          <div className="featured-copy" data-reveal="right">
-            <p>Pokégotchi é um jogo web de mascote virtual com elementos de RPG e coleção, criado a partir do Pokémon Tamagotchi que desenvolvi em C#. O jogador cuida do seu parceiro, batalha contra os líderes de Kanto, captura visitantes no quintal e acompanha o clima real da sua região.</p>
-            <p>Todos os sistemas foram criados por mim: necessidades que continuam com o jogo fechado, níveis e evoluções, economia com loja e missões, combate por tipos, dungeon infinita, breeding e eventos. O jogo tem login, save sincronizado na nuvem e já passou por dezenas de atualizações.</p>
-            <div className="featured-stats" aria-label="Pokégotchi em números"><span><strong data-count="1025">1.025</strong><small>espécies para capturar</small></span><span><strong data-count="46">46</strong><small>versões publicadas</small></span><span><strong data-count="8">8</strong><small>líderes de ginásio</small></span></div>
-            <div className="featured-tags" aria-label="Tecnologias e recursos"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Supabase</span><span>PokéAPI</span><span>Geolocalização</span></div>
-            <div className="featured-facts"><span><small>Início</small><strong>Agosto de 2026</strong></span><span><small>Status</small><strong>Em desenvolvimento constante</strong></span></div>
-            <div className="featured-role"><small>Minha atuação</small><p>Projeto individual desenvolvido integralmente por mim, da programação full stack e integrações à construção da interface, identidade visual e publicação.</p></div>
-            <a className="download-button" href="https://pokegotchi.com.br" target="_blank" rel="noreferrer">Acessar Pokégotchi <span>Aplicação web</span></a>
-            <small>Projeto de fã, sem fins comerciais, disponível em pokegotchi.com.br.</small>
-          </div>
-        </div>
-      </section>
-
-      <section className="intro" id="sobre" data-reveal>
-        <p className="label">03 / Sobre mim</p>
-        <div className="intro-content">
-          <figure className="about-portrait" data-reveal="left"><img src={asset("/brand/danilo-petraglia-brand.png")} alt="Retrato profissional de Danilo Petraglia" /></figure>
-          <div className="about-main" data-reveal="right">
-          <h2>Curiosidade que virou<br />ofício</h2>
-          <div className="intro-copy" data-reveal="right">
-            <p>Sempre tive interesse por tecnologia e curiosidade para entender como as coisas funcionam. Grande parte do que aprendi começou de forma autodidata, por meio de vídeos, pesquisas e, principalmente, da prática. Ao longo dos anos, explorei diferentes áreas de hardware e software, testando ferramentas, resolvendo problemas e transformando a curiosidade em conhecimento técnico.</p>
-            <p>Minha relação com os jogos também começou cedo. Além de jogar, sempre tive interesse em observar como cada experiência era construída: suas mecânicas, ambientação, narrativa, sons e formas de interação. Essa paixão me levou ao desenvolvimento de jogos, área em que atuo há aproximadamente três anos, trabalhando principalmente com programação, sistemas e mecânicas de gameplay.</p>
-            <p>Em desenvolvimento web, meu principal projeto é o NabuLab, plataforma de simulados em produção com Next.js, TypeScript, Supabase e PostgreSQL. Também desenvolvi o site da Lash Laripn e, desde novembro de 2026, sou sócio da Concept Digital, onde trabalho em sites e sistemas para clientes.</p>
-            <p>Hoje, busco uma posição de desenvolvedor full stack ou front-end júnior. Uso IA no desenvolvimento e continuo estudando jogos, área em que me formei na FATEC em 2026.</p>
-          </div>
-          </div>
-        </div>
-        <aside className="experience-note" data-reveal>
-          <span>Experiência profissional</span>
-          <div><strong>Concept Digital</strong><small>nov/2026 — atual</small></div>
-          <p>Sócio e desenvolvedor full stack. Desenvolvi o módulo financeiro do CRM da empresa em Next.js, TypeScript e Supabase e participei dos sites da Metrapack e da Dado Grifes.</p>
-        </aside>
-        <aside className="experience-note" data-reveal>
-          <span>Experiência anterior</span>
-          <div><strong>Teleperformance</strong><small>nov/2024 — ago/2025</small></div>
-          <p>Atuação bilíngue em uma operação de grande volume, com média de aproximadamente 700 tickets por dia e desempenho superior a 90% nos indicadores acompanhados. A experiência fortaleceu minha disciplina, atenção a detalhes e comunicação em português e inglês.</p>
-        </aside>
-      </section>
-
-      <SkillsSection />
-
       <section className="smaug" id="smaug">
         <div className="section-title" data-reveal>
-          <p className="label">05 / Projetos acadêmicos</p>
+          <p className="label">04 / Projetos acadêmicos</p>
           <h2>SMAUG</h2>
-          <p className="smaug-description">Sistema acadêmico da FATEC que propõe, a cada semestre, o desenvolvimento colaborativo de um protótipo jogável.</p>
+          <p className="smaug-description">Sistema acadêmico da FATEC que propõe, a cada semestre, o desenvolvimento colaborativo de um protótipo jogável. O jogo do 3º semestre, <a href="#dont-be-scared">Don&apos;t Be Scared</a>, está entre os projetos em destaque.</p>
         </div>
 
         <div className="project-list">
-          {smaugProjects.map((project) => (
-            <article className={`project-entry compact${project.featured ? " is-featured" : ""}`} id={project.featured ? "dont-be-scared" : undefined} key={project.title} data-reveal>
-              {project.featured && <p className="featured-badge"><span>Em destaque</span> Lançado na Steam</p>}
-              <div className="compact-project-heading">
-                <div className="semester"><span>{project.semester}</span><small>semestre</small></div>
-                <div className="project-name"><h3>{project.title}</h3><p>{project.kind}</p></div>
-                <a href={project.href} target="_blank" rel="noreferrer">Ver no {project.platform} <Arrow /></a>
-              </div>
-              <div className="compact-project-body">
-                <GameCarousel title={project.title} images={project.images} video={project.video} />
-                <div className="compact-project-copy">
-                  {project.callout && <p className="project-callout">“{project.callout}”</p>}
-                  <p>{project.description}</p>
-                </div>
-              </div>
-              <div className="compact-project-stack"><span>Tecnologias usadas</span><strong>{project.stack}</strong></div>
-              <div className="project-role"><small>Minha atuação</small><p>{gameRole}</p></div>
-              <div className="project-facts" aria-label={`Informações de desenvolvimento de ${project.title}`}>
-                <span><small>Desenvolvimento</small><strong>{project.duration}</strong></span>
-                {!project.stats && <span><small>Alcance</small><strong>{project.metrics}</strong></span>}
-              </div>
-              {project.stats && <div className="featured-stats game-stats" aria-label={`${project.title} em números`}>{project.stats.map(([value, label]) => <span key={label}><strong data-count={value}>{value.toLocaleString("pt-BR")}</strong><small>{label}</small></span>)}</div>}
-            </article>
-          ))}
+          {smaugProjects.filter((project) => !project.featured).map((project) => <GameEntry project={project} key={project.title} />)}
         </div>
       </section>
+
+      <SkillsSection />
 
       <section className="contact" id="contato" data-reveal>
         <p className="label">06 / Contato</p>

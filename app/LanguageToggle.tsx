@@ -105,7 +105,18 @@ const translations: Record<string, string> = {
   "downloads da demo": "demo downloads",
   "cópias vendidas": "copies sold",
   "wishlists": "wishlists",
-  "Don't Be Scared em números": "Don't Be Scared in numbers"
+  "Don't Be Scared em números": "Don't Be Scared in numbers"  ,
+  "Destaques": "Highlights",
+  "Sites": "Websites",
+  "02 / Projetos em destaque": "02 / Featured projects",
+  "Projetos em": "Featured",
+  "destaque": "projects",
+  "Os três projetos que melhor mostram o meu trabalho: uma plataforma web em produção, um jogo web autoral cheio de sistemas e um jogo lançado comercialmente na Steam.": "The three projects that best show my work: a web platform in production, an original web game packed with systems and a game commercially released on Steam.",
+  "03 / Desenvolvimento web": "03 / Web development",
+  "04 / Projetos acadêmicos": "04 / Academic games",
+  "05 / Habilidades": "05 / Skills",
+  "Sistema acadêmico da FATEC que propõe, a cada semestre, o desenvolvimento colaborativo de um protótipo jogável. O jogo do 3º semestre,": "FATEC's academic program in which each semester is dedicated to the collaborative development of a playable prototype. The 3rd-semester game,",
+  ", está entre os projetos em destaque.": ", is one of the featured projects."
 };
 
 export default function LanguageToggle() {

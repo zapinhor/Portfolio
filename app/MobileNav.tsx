@@ -3,12 +3,11 @@
 import { useEffect, useState } from "react";
 
 const links = [
-  ["Web", "#web"],
-  ["NabuLab", "#nabulab"],
-  ["Pokégotchi", "#pokegotchi"],
   ["Sobre mim", "#sobre"],
-  ["Habilidades", "#habilidades"],
+  ["Destaques", "#destaques"],
+  ["Sites", "#web"],
   ["Jogos", "#smaug"],
+  ["Habilidades", "#habilidades"],
   ["Contato", "#contato"],
 ];
 
