@@ -45,7 +45,8 @@ const smaugProjects = [
     callout: "Conclua seu trabalho, faça minigames e permaneça vivo.",
     featured: true,
     stats: [[1743, "downloads da demo"], [76, "cópias vendidas"], [260, "wishlists"]] as [number, string][],
-    images: [asset("/games/dont-be-scared/1.png"), asset("/games/dont-be-scared/2.png"), asset("/games/dont-be-scared/3.png"), asset("/games/dont-be-scared/4.png"), asset("/games/dont-be-scared/5.png")],
+    images: Array.from({ length: 10 }, (_, index) => asset(`/games/dont-be-scared/${index + 1}.webp`)),
+    video: { src: asset("/games/dont-be-scared/trailer.mp4"), poster: asset("/games/dont-be-scared/trailer-poster.webp") },
   },
   {
     semester: "04",
@@ -222,7 +223,7 @@ export default function Home() {
                 <a href={project.href} target="_blank" rel="noreferrer">Ver no {project.platform} <Arrow /></a>
               </div>
               <div className="compact-project-body">
-                <GameCarousel title={project.title} images={project.images} />
+                <GameCarousel title={project.title} images={project.images} video={project.video} />
                 <div className="compact-project-copy">
                   {project.callout && <p className="project-callout">“{project.callout}”</p>}
                   <p>{project.description}</p>
