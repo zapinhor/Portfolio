@@ -160,7 +160,7 @@ export default function Home() {
             <p>Sempre tive interesse por tecnologia e curiosidade para entender como as coisas funcionam. Grande parte do que aprendi começou de forma autodidata, por meio de vídeos, pesquisas e, principalmente, da prática. Ao longo dos anos, explorei diferentes áreas de hardware e software, testando ferramentas, resolvendo problemas e transformando a curiosidade em conhecimento técnico.</p>
             <p>Minha relação com os jogos também começou cedo. Além de jogar, sempre tive interesse em observar como cada experiência era construída: suas mecânicas, ambientação, narrativa, sons e formas de interação. Essa paixão me levou ao desenvolvimento de jogos, área em que atuo há aproximadamente três anos, trabalhando principalmente com programação, sistemas e mecânicas de gameplay.</p>
             <p>Em desenvolvimento web, meu principal projeto é o NabuLab, plataforma de simulados em produção com Next.js, TypeScript, Supabase e PostgreSQL. Também desenvolvi o site da Lash Laripn e, desde novembro de 2026, sou sócio da Concept Digital, onde trabalho em sites e sistemas para clientes.</p>
-            <p>Hoje, busco uma posição de desenvolvedor full stack ou front-end júnior. Uso IA no desenvolvimento e continuo estudando jogos, área em que me formei na FATEC em 2026.</p>
+            <p>Hoje, busco uma posição de desenvolvedor full stack ou front-end júnior. Tenho experiência com uso de IA para desenvolvimento de projetos e continuo estudando jogos, área em que me formei na FATEC em 2026.</p>
           </div>
           </div>
         </div>
