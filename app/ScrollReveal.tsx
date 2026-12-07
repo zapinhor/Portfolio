@@ -43,6 +43,8 @@ export default function ScrollReveal() {
     /* Header and reading progress. */
     const header = document.querySelector<HTMLElement>(".header");
     const progress = document.querySelector<HTMLElement>(".scroll-progress");
+    const dock = document.querySelector<HTMLElement>(".contact-dock");
+    const contact = document.querySelector<HTMLElement>("#contato");
     let frame = 0;
     const onScroll = () => {
       cancelAnimationFrame(frame);
@@ -51,6 +53,9 @@ export default function ScrollReveal() {
         const ratio = max > 0 ? window.scrollY / max : 0;
         progress?.style.setProperty("--progress", ratio.toFixed(4));
         header?.classList.toggle("is-scrolled", window.scrollY > 24);
+        /* Quick contact appears after the hero and steps aside at the contact section. */
+        const contactTop = contact ? contact.getBoundingClientRect().top : Infinity;
+        dock?.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.6 && contactTop > window.innerHeight * 0.85);
       });
     };
     onScroll();

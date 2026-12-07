@@ -116,7 +116,13 @@ const translations: Record<string, string> = {
   "04 / Projetos acadêmicos": "04 / Academic games",
   "05 / Habilidades": "05 / Skills",
   "Sistema acadêmico da FATEC que propõe, a cada semestre, o desenvolvimento colaborativo de um protótipo jogável. O jogo do 3º semestre,": "FATEC's academic program in which each semester is dedicated to the collaborative development of a playable prototype. The 3rd-semester game,",
-  ", está entre os projetos em destaque.": ", is one of the featured projects."
+  ", está entre os projetos em destaque.": ", is one of the featured projects."  ,
+  "Onde me encontrar": "Where to find me",
+  "Código dos meus projetos": "Source code of my projects",
+  "Trajetória e experiência": "Career and experience",
+  "Meus jogos para jogar e baixar": "My games to play and download",
+  "E-mail": "Email",
+  "Contato rápido": "Quick contact"
 };
 
 export default function LanguageToggle() {

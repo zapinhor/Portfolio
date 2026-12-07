@@ -76,6 +76,16 @@ const smaugProjects = [
 
 const gameRole = "Programação, implementação de sistemas e mecânicas, montagem do projeto na engine e aplicação de level design, interfaces, identidade visual e efeitos sonoros.";
 
+function Icon({ name }: { name: "github" | "linkedin" | "itchio" | "email" | "whatsapp" }) {
+  return <span className={`icon icon-${name}`} aria-hidden="true" />;
+}
+
+const profileLinks = [
+  { name: "github" as const, label: "GitHub", handle: "github.com/zapinhor", note: "Código dos meus projetos", href: "https://github.com/zapinhor" },
+  { name: "linkedin" as const, label: "LinkedIn", handle: "in/danilopetraglia", note: "Trajetória e experiência", href: "https://www.linkedin.com/in/danilopetraglia/" },
+  { name: "itchio" as const, label: "itch.io", handle: "zapinhor.itch.io", note: "Meus jogos para jogar e baixar", href: "https://zapinhor.itch.io/" },
+];
+
 function Arrow() {
   return <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" /></svg>;
 }
@@ -164,6 +174,22 @@ export default function Home() {
           <div><strong>Teleperformance</strong><small>nov/2024 — ago/2025</small></div>
           <p>Atuação bilíngue em uma operação de grande volume, com média de aproximadamente 700 tickets por dia e desempenho superior a 90% nos indicadores acompanhados. A experiência fortaleceu minha disciplina, atenção a detalhes e comunicação em português e inglês.</p>
         </aside>
+        <div className="profile-links" data-reveal>
+          <p className="profile-links-title">Onde me encontrar</p>
+          <div className="profile-links-grid">
+            {profileLinks.map((link) => (
+              <a className="profile-link" href={link.href} target="_blank" rel="noreferrer" key={link.name}>
+                <Icon name={link.name} />
+                <span><strong>{link.label}</strong><small>{link.handle}</small><em>{link.note}</em></span>
+                <Arrow />
+              </a>
+            ))}
+          </div>
+          <div className="contact-strip">
+            <a className="contact-pill whatsapp-pill" href="https://wa.me/5511997396671" target="_blank" rel="noreferrer"><Icon name="whatsapp" /><span><small>WhatsApp</small><strong>(11) 99739-6671</strong></span></a>
+            <a className="contact-pill email-pill" href="mailto:contatodanilohp@gmail.com"><Icon name="email" /><span><small>E-mail</small><strong>contatodanilohp@gmail.com</strong></span></a>
+          </div>
+        </div>
       </section>
 
       <section className="web-section highlights-section" id="destaques">
@@ -263,15 +289,18 @@ export default function Home() {
         <p className="label">06 / Contato</p>
         <h2>Vamos construir<br />algo juntos</h2>
         <div className="contact-actions">
-          <a className="email" href="mailto:contatodanilohp@gmail.com">contatodanilohp@gmail.com <Arrow /></a>
-          <a className="whatsapp" href="https://wa.me/5511997396671" target="_blank" rel="noreferrer"><span>WhatsApp</span><strong>(11) 99739-6671</strong><Arrow /></a>
+          <a className="email" href="mailto:contatodanilohp@gmail.com"><Icon name="email" />contatodanilohp@gmail.com <Arrow /></a>
+          <a className="whatsapp" href="https://wa.me/5511997396671" target="_blank" rel="noreferrer"><Icon name="whatsapp" /><span>WhatsApp</span><strong>(11) 99739-6671</strong><Arrow /></a>
         </div>
         <div className="links">
-          <a href="https://github.com/zapinhor" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
-          <a href="https://www.linkedin.com/in/danilopetraglia/" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
-          <a href="https://zapinhor.itch.io/" target="_blank" rel="noreferrer">itch.io <Arrow /></a>
+          {profileLinks.map((link) => <a href={link.href} target="_blank" rel="noreferrer" key={link.name}><Icon name={link.name} />{link.label} <Arrow /></a>)}
         </div>
       </section>
+
+      <div className="contact-dock" aria-label="Contato rápido">
+        <a href="https://wa.me/5511997396671" target="_blank" rel="noreferrer" className="dock-whatsapp"><Icon name="whatsapp" /><span>WhatsApp</span></a>
+        <a href="mailto:contatodanilohp@gmail.com" className="dock-email"><Icon name="email" /><span>E-mail</span></a>
+      </div>
 
       <footer><img className="footer-signature" src={asset("/brand/signature-white.svg")} alt="Danilo Petraglia" /><span>Full Stack Web Developer & Game Developer</span><a href="#inicio">Voltar ao topo ↑</a></footer>
     </main>
